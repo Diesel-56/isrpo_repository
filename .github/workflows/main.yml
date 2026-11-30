@@ -1,0 +1,24 @@
+name: Unit Tests
+
+on: [push]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+    
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -pedantic tests.cpp -o unit_tests.exe
+      - name: Run tests
+        run: ./unit_tests.exe
